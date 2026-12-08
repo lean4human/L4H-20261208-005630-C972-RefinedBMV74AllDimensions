@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H,K$ be complex Hermitian $d\\times d$ matrices.",
+      "id": "hermitian-domain",
+      "lean_fragment": "∀ (d : ℕ) (H K : Matrix (Fin d) (Fin d) ℂ), H.IsHermitian → K.IsHermitian →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal W_{7,4}$ consist of the $\\binom{11}{4}=330$ ordered words with seven letters $A$ and four letters $B$.",
+      "id": "word-inventory",
+      "lean_fragment": "| a + 1, b + 1 =>\n      (hagele74Words a (b + 1)).map (true :: ·) ++\n        (hagele74Words (a + 1) b).map (false :: ·)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a word $w$, let $w(e^H,e^K)$ be its matrix product in order, with $A=e^H$ and $B=e^K$.",
+      "id": "ordered-product",
+      "lean_fragment": "| [] => 1\n  | true :: w => A * hagele74WordProduct A B w\n  | false :: w => B * hagele74WordProduct A B w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Tr}\\exp(7H+4K)\\ \\le\\ \\frac{1}{330}\\sum_{w\\in\\mathcal W_{7,4}}\\operatorname{Tr}\\bigl(w(e^H,e^K)\\bigr)",
+      "id": "exponential-lower-bound",
+      "lean_fragment": "(Matrix.trace (NormedSpace.exp ((7 : ℝ) • H + (4 : ℝ) • K))).re ≤\n      ((hagele74Words 7 4).map (fun w =>\n        (Matrix.trace (hagele74WordProduct (NormedSpace.exp H) (NormedSpace.exp K) w)).re)).sum /\n        330",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\operatorname{Tr}$ is the ordinary unnormalized trace. The left matrix is Hermitian, and reversing a word sends its trace to its complex conjugate and permutes the word set. Both sides are therefore real.",
+      "id": "real-traces",
+      "lean_fragment": "(Matrix.trace (hagele74WordProduct (NormedSpace.exp H) (NormedSpace.exp K) w)).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-50d2d91ceb341a6b8e828c3d07b67a9a2523a329",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states L_{7,4} for every pair of complex Hermitian matrices of the same size. It gives the exact 330-word average and extends to dimension zero by equality.",
+      "credit": "Daniel Hägele proposed the general refinement, communicated by R. F. Werner in Open Quantum Problems, Problem 40. The target specializes the lower half of equation (1) of arXiv:2611.00129v1. Theorem 1(b) covers this pair in dimensions at most two, and §7(iii) discusses other pairs. The pinned trureturing formalization gives the all-dimensional proof.",
+      "motivation": "The refined Bessis–Moussa–Villani lower bound compares a matrix exponential trace with an average of noncommuting words. This case uses seven copies of the first factor and four copies of the second, in every finite dimension.",
+      "statement": "Let $H,K$ be complex Hermitian $d\\times d$ matrices. Let $\\mathcal W_{7,4}$ consist of the $\\binom{11}{4}=330$ ordered words with seven letters $A$ and four letters $B$. For a word $w$, let $w(e^H,e^K)$ be its matrix product in order, with $A=e^H$ and $B=e^K$. Does\n$$\n\\operatorname{Tr}\\exp(7H+4K)\\ \\le\\ \\frac{1}{330}\\sum_{w\\in\\mathcal W_{7,4}}\\operatorname{Tr}\\bigl(w(e^H,e^K)\\bigr)\n$$\nhold for all such $H,K$ in every finite dimension? Here $\\operatorname{Tr}$ is the ordinary unnormalized trace. The left matrix is Hermitian, and reversing a word sends its trace to its complex conjugate and permutes the word set. Both sides are therefore real.",
+      "title": "The refined Bessis–Moussa–Villani conjecture at (7,4) in all finite dimensions"
+    },
+    "zh": {
+      "contribution": "Lean 命题完整表达同维复 Hermitian 矩阵的指数迹下界，以 330 个有序词的平均迹为右端，并把两端均为零的零维情形纳入量化。",
+      "credit": "一般精化猜想由 Daniel Hägele 提出，由 R. F. Werner 转达并列为 Open Quantum Problems 第 40 题。本目标取 arXiv:2611.00129v1 式 (1) 左侧不等式的 (7,4) 特例。定理 1(b) 涵盖至多二维，§7(iii) 讨论其他参数。固定 trureturing 版本给出了任意有限维的形式化证明。",
+      "motivation": "精化 Bessis–Moussa–Villani 下界把指数矩阵的迹与非交换词的平均迹联系起来。本题考察第一个因子出现七次、第二个因子出现四次时的任意有限维情形。",
+      "statement": "设 $H,K$ 为复 Hermitian 矩阵，大小均为 $d\\times d$。令 $\\mathcal W_{7,4}$ 为恰含七个字母 $A$ 和四个字母 $B$ 的 $\\binom{11}{4}=330$ 个有序词。令 $A=e^H$、$B=e^K$，按词 $w$ 中的次序相乘得到矩阵 $w(e^H,e^K)$。在每个有限维数下，任取这样的 $H,K$，是否都有\n$$\n\\operatorname{Tr}\\exp(7H+4K)\\ \\le\\ \\frac{1}{330}\\sum_{w\\in\\mathcal W_{7,4}}\\operatorname{Tr}\\bigl(w(e^H,e^K)\\bigr)\n$$\n这里 $\\operatorname{Tr}$ 表示通常的未归一化矩阵迹。左侧矩阵为 Hermitian。倒序置换右侧的词，并将各词的迹变为其复共轭，所以两边均为实数。",
+      "title": "任意有限维数下精化 Bessis–Moussa–Villani 猜想的 (7,4) 下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-005630-C972-RefinedBMV74AllDimensions",
+  "review_scope": {
+    "boundary_cases": "Zero dimension is a harmless extra case because the diagonal index type is empty. Both traces vanish, and 330 is positive.",
+    "correspondence": {
+      "conclusion": "The real trace of exp(7H+4K) is at most the average of all ordered word traces with seven first letters and four second letters.",
+      "correspondence": "The list recursion exhausts the distinct words by first letter. Word reversal preserves the inventory and conjugates traces. The left exponential is Hermitian, so real parts preserve the inequality.",
+      "definitions": "Map true to exp H and false to exp K, take the ordered product for each of the 330 words, and take the ordinary diagonal-sum trace.",
+      "hypotheses": "Quantify over equal-sized complex square matrices with both inputs Hermitian. No dimension cap or commutation assumption appears.",
+      "reviewer": "site-review-szWFQXzxyAXEVdpXatZmz-21WnM6Qj5dZNba0BMeWPw",
+      "scope": "This is a specialization of the general lower question. Theorem 1(b) covers d ≤ 2 for this pair. The unrestricted and three-dimensional branches require min(n,m) ≤ 2 and n+m ≤ 7 respectively, whereas the pair has minimum 4 and sum 11. Section 7(iii) explicitly discusses other pairs.",
+      "source_statement": "Hägele, arXiv:2611.00129v1, PDF p. 2, §1, equation (1) and the displayed L_{n,m}, specialized to n = 7 and m = 4."
+    },
+    "dependencies": "The frozen proposition imports Mathlib only. The local proof uses the exact pinned trureturing theorem RefinedBMV.exponential_bound74. Lemma 2 in the source explains the product-to-exponential implication.",
+    "domains": "Fin d gives every finite size over the complex field, and both hypotheses are Mathlib’s IsHermitian predicate.",
+    "nonvacuity": "Each dimension admits real diagonal inputs, and every dimension at least two admits noncommuting Hermitian inputs.",
+    "preparer": "site-publication-50d2d91ceb341a6b8e828c3d07b67a9a2523a329",
+    "reviewer": "site-review-szWFQXzxyAXEVdpXatZmz-21WnM6Qj5dZNba0BMeWPw",
+    "source_sha256": "9804ae986825ce4a3345f71a3341dd71cfd7bf4f403a0fe6fb8ebe81d10ecc07",
+    "target_digest": "071f7b29657a8be643c83c8cdb26046da4b1be6fd4c80e3c0485c0be343681c8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Hägele"
+    ],
+    "locator": "arXiv:2611.00129v1, PDF p. 2, §1, equation (1), lower inequality (Lₙ,ₘ) at (n,m) = (7,4), and Theorem 1. See also p. 3, Lemma 2, and p. 8, §7(iii).",
+    "path": "README.md",
+    "prior_credit": "Hägele proves the lower bound at this bidegree for d ≤ 2 in Theorem 1. The pinned trureturing Blueprint, Theorems 1.2 and 1.4, records the arbitrary-dimensional product and exponential comparisons in Lean.",
+    "revision": "50d2d91ceb341a6b8e828c3d07b67a9a2523a329",
+    "sha256": "9804ae986825ce4a3345f71a3341dd71cfd7bf4f403a0fe6fb8ebe81d10ecc07"
+  },
+  "source_digest": "9804ae986825ce4a3345f71a3341dd71cfd7bf4f403a0fe6fb8ebe81d10ecc07",
+  "sources": {
+    "README.md": {
+      "sha256": "9804ae986825ce4a3345f71a3341dd71cfd7bf4f403a0fe6fb8ebe81d10ecc07"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.L2Operator\n\n/-- Each Boolean list represents one word, with true for A and false for B. -/\ndef hagele74Words : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (hagele74Words 0 b).map (false :: ·)\n  | a + 1, 0 => (hagele74Words a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n      (hagele74Words a (b + 1)).map (true :: ·) ++\n        (hagele74Words (a + 1) b).map (false :: ·)\n\n/-- Multiply the letters in order, with the identity for the empty word. -/\ndef hagele74WordProduct {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * hagele74WordProduct A B w\n  | false :: w => B * hagele74WordProduct A B w\n\n/-- The left inequality in Hägele's (1) for seven A's and four B's. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (H K : Matrix (Fin d) (Fin d) ℂ), H.IsHermitian → K.IsHermitian →\n    (Matrix.trace (NormedSpace.exp ((7 : ℝ) • H + (4 : ℝ) • K))).re ≤\n      ((hagele74Words 7 4).map (fun w =>\n        (Matrix.trace (hagele74WordProduct (NormedSpace.exp H) (NormedSpace.exp K) w)).re)).sum /\n        330\n",
+    "state": "preparing",
+    "target_digest": "071f7b29657a8be643c83c8cdb26046da4b1be6fd4c80e3c0485c0be343681c8"
+  },
+  "target_id": "proposition"
+}
