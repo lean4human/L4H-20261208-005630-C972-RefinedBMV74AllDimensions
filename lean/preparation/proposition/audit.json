@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At d = 0 the diagonal index type is empty and the trace of every matrix equals zero.",
+      "clause": "hermitian-domain",
+      "conclusion": "The same lower bound applies uniformly to every pair admitted by those premises.",
+      "definitions": "Fin d labels exactly d rows and columns, and the coefficient field is the complex numbers.",
+      "dependencies": "Mathlib supplies Fin, complex matrices and the IsHermitian predicate.",
+      "hypotheses": "The two IsHermitian premises assert equality with the conjugate transpose for each input.",
+      "nonvacuity": "Every positive dimension admits arbitrary real diagonal H and K, including zero and identity.",
+      "quantifiers": "The quantifiers range over every finite dimension and every pair of matrices in that dimension.",
+      "scope_and_credit": "Hägele gives the general finite-size domain in §1 at equation (1). The all-dimensional specialization fixes n = 7 and m = 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two zero-count branches prepend only the remaining letter. The double-zero branch contains the unique empty word.",
+      "clause": "word-inventory",
+      "conclusion": "Each valid word occurs once and the resulting average has denominator choose(11,4) = 330.",
+      "definitions": "The recursion prepends true for A or false for B and decrements the corresponding count. Different first letters give disjoint branches.",
+      "dependencies": "The target uses finite List operations and sums over the resulting full list.",
+      "hypotheses": "The word inventory depends only on the counts and is valid for every pair of matrices.",
+      "nonvacuity": "Choosing the four positions for B gives all 330 words, including AAAAAAABBBB and BBBBAAAAAAA.",
+      "quantifiers": "The sum ranges over each of the ordered words specified by the fixed counts seven and four.",
+      "scope_and_credit": "This is the S_{11,4} inventory obtained from Hägele’s definition of S_{n+m,m} in §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word evaluates to the identity, so the right recursion preserves the final letter.",
+      "clause": "ordered-product",
+      "conclusion": "The summand is the trace of the resulting ordered matrix product after taking the real part.",
+      "definitions": "Each letter multiplies the suffix on the left. The target passes exp H and exp K as the two respective factors.",
+      "dependencies": "Mathlib supplies matrix multiplication, identity and the normed-algebra matrix exponential.",
+      "hypotheses": "Hermitian H and K make the matrix exponential factors Hermitian and positive definite in positive dimensions.",
+      "nonvacuity": "This evaluates all word positions even when two distinct ordered products happen to have identical values.",
+      "quantifiers": "The recursive evaluator is applied to every word in the frozen seven-and-four inventory.",
+      "scope_and_credit": "The substitution A = exp H and B = exp K is the one in the first half of Hägele’s equation (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both sides are zero in empty dimension. For scalar matrices they coincide by commutativity of multiplication.",
+      "clause": "exponential-lower-bound",
+      "conclusion": "The exponential trace is the lower bound on the word-trace mean in both the paper and the Lean target.",
+      "definitions": "The left exponent is the real linear combination 7H + 4K. The right side divides the ordinary trace sum by 330.",
+      "dependencies": "The statement uses Mathlib alone. The pinned trureturing exponential theorem gives a proof witness via word alignment and positive scaling.",
+      "hypotheses": "The Lean implications use exactly the two Hermitian conditions needed by the source statement.",
+      "nonvacuity": "Positive dimensions admit noncommuting Hermitian pairs, as well as the commuting equality case.",
+      "quantifiers": "The lower comparison is universal in the finite dimension and the two Hermitian inputs.",
+      "scope_and_credit": "The general L_{n,m} after equation (1) contains this case. Theorem 1(b) supplies d ≤ 2, and §7(iii) names other pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace of an empty matrix is the empty sum, while scalar Hermitian inputs are real already.",
+      "clause": "real-traces",
+      "conclusion": "Reversing the word takes its adjoint and therefore conjugates the trace. The right-hand sum is fixed by conjugation.",
+      "definitions": "The matrix trace is the sum of diagonal entries. The real part distributes over finite sums and division by 330.",
+      "dependencies": "Mathlib provides trace_conjTranspose, real parts and the Hermitian matrix exponential facts.",
+      "hypotheses": "The exponentials of the Hermitian inputs and of their real linear combination are Hermitian.",
+      "nonvacuity": "Reality of the sum follows for arbitrary allowed pairs, independently of any commutation relations.",
+      "quantifiers": "The reality argument applies to every Hermitian pair and to the sum over the entire ordered word inventory.",
+      "scope_and_credit": "Taking real parts gives the ordinary real inequality intended in Hägele’s lower bound, without an additional hypothesis.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8d2a8f4e6151b1831779a89dec787098aa98a6deb9fe40f088e6cde840bae3cc",
+  "repository": "lean4human/L4H-20261208-005630-C972-RefinedBMV74AllDimensions",
+  "reviewer_operation": "site-review-szWFQXzxyAXEVdpXatZmz-21WnM6Qj5dZNba0BMeWPw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete source assertion for this specialization is the left half of equation (1), restated as L_{n,m}, with n = 7 and m = 4. The frozen bilingual statements retain the full Hermitian domain, the exponential trace, the 330 ordered products with both exact letter counts, and the inequality direction. The zero-dimensional extension holds by empty trace and the real-part formulation follows from Hermitian exponentials and word reversal. Theorem 1(b) supplies d ≤ 2 as a consequence of the general dimension-two result. Section 7 discusses other pairs, and the fixed trureturing product and exponential theorems supply the complete later proof.",
+  "source_digest": "9804ae986825ce4a3345f71a3341dd71cfd7bf4f403a0fe6fb8ebe81d10ecc07",
+  "target_id": "proposition"
+}

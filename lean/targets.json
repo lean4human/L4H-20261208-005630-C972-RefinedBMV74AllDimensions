@@ -24,6 +24,30 @@
           "value": "本题检验第二个因子出现四次时，精化猜想的指数迹下界是否在每个有限维数成立。经典 Bessis–Moussa–Villani 系数非负性给出半正定因子的词迹平均值以零为下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero dimension is a harmless extra case because the diagonal index type is empty. Both traces vanish, and 330 is positive.",
+        "correspondence": {
+          "conclusion": "The real trace of exp(7H+4K) is at most the average of all ordered word traces with seven first letters and four second letters.",
+          "correspondence": "The list recursion exhausts the distinct words by first letter. Word reversal preserves the inventory and conjugates traces. The left exponential is Hermitian, so real parts preserve the inequality.",
+          "definitions": "Map true to exp H and false to exp K, take the ordered product for each of the 330 words, and take the ordinary diagonal-sum trace.",
+          "hypotheses": "Quantify over equal-sized complex square matrices with both inputs Hermitian. No dimension cap or commutation assumption appears.",
+          "reviewer": "site-review-szWFQXzxyAXEVdpXatZmz-21WnM6Qj5dZNba0BMeWPw",
+          "scope": "This is a specialization of the general lower question. Theorem 1(b) covers d ≤ 2 for this pair. The unrestricted and three-dimensional branches require min(n,m) ≤ 2 and n+m ≤ 7 respectively, whereas the pair has minimum 4 and sum 11. Section 7(iii) explicitly discusses other pairs.",
+          "source_statement": "Hägele, arXiv:2611.00129v1, PDF p. 2, §1, equation (1) and the displayed L_{n,m}, specialized to n = 7 and m = 4."
+        },
+        "dependencies": "The frozen proposition imports Mathlib only. The local proof uses the exact pinned trureturing theorem RefinedBMV.exponential_bound74. Lemma 2 in the source explains the product-to-exponential implication.",
+        "domains": "Fin d gives every finite size over the complex field, and both hypotheses are Mathlib’s IsHermitian predicate.",
+        "evidence": {
+          "audit_sha256": "165615f848e75412418595142bc6af0c923fdd2fde2f06d9e5faf7f001a7c625",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8d2a8f4e6151b1831779a89dec787098aa98a6deb9fe40f088e6cde840bae3cc"
+        },
+        "nonvacuity": "Each dimension admits real diagonal inputs, and every dimension at least two admits noncommuting Hermitian inputs.",
+        "preparer": "site-publication-50d2d91ceb341a6b8e828c3d07b67a9a2523a329",
+        "reviewer": "site-review-szWFQXzxyAXEVdpXatZmz-21WnM6Qj5dZNba0BMeWPw",
+        "source_sha256": "9804ae986825ce4a3345f71a3341dd71cfd7bf4f403a0fe6fb8ebe81d10ecc07",
+        "target_digest": "071f7b29657a8be643c83c8cdb26046da4b1be6fd4c80e3c0485c0be343681c8"
+      },
       "source": {
         "authors": [
           "Daniel Hägele"
@@ -34,7 +58,7 @@
         "revision": "50d2d91ceb341a6b8e828c3d07b67a9a2523a329",
         "sha256": "9804ae986825ce4a3345f71a3341dd71cfd7bf4f403a0fe6fb8ebe81d10ecc07"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "071f7b29657a8be643c83c8cdb26046da4b1be6fd4c80e3c0485c0be343681c8"
     }
   }
