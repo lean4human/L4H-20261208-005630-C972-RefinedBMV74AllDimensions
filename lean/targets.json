@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-005630-C972-RefinedBMV74AllDimensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H,K$ be complex Hermitian $d\\times d$ matrices. Let $\\mathcal W_{7,4}$ consist of the $\\binom{11}{4}=330$ ordered words with seven letters $A$ and four letters $B$. For a word $w$, let $w(e^H,e^K)$ be its matrix product in order, with $A=e^H$ and $B=e^K$. Does\n$$\n\\operatorname{Tr}\\exp(7H+4K)\\ \\le\\ \\frac{1}{330}\\sum_{w\\in\\mathcal W_{7,4}}\\operatorname{Tr}\\bigl(w(e^H,e^K)\\bigr)\n$$\nhold for all such $H,K$ in every finite dimension? Here $\\operatorname{Tr}$ is the ordinary unnormalized trace. The left matrix is Hermitian, and reversing a word sends its trace to its complex conjugate and permutes the word set. Both sides are therefore real.",
+          "title": "The refined Bessis–Moussa–Villani conjecture at (7,4) in all finite dimensions",
+          "value": "This case tests the exponential lower bound for a mean of noncommuting words with four copies of the second factor, in every finite dimension. Classical Bessis–Moussa–Villani coefficient positivity gives a zero lower bound for this mean of positive semidefinite factors."
+        },
+        "zh": {
+          "statement": "设 $H,K$ 为复 Hermitian 矩阵，大小均为 $d\\times d$。令 $\\mathcal W_{7,4}$ 为恰含七个字母 $A$ 和四个字母 $B$ 的 $\\binom{11}{4}=330$ 个有序词。令 $A=e^H$、$B=e^K$，按词 $w$ 中的次序相乘得到矩阵 $w(e^H,e^K)$。在每个有限维数下，任取这样的 $H,K$，是否都有\n$$\n\\operatorname{Tr}\\exp(7H+4K)\\ \\le\\ \\frac{1}{330}\\sum_{w\\in\\mathcal W_{7,4}}\\operatorname{Tr}\\bigl(w(e^H,e^K)\\bigr)\n$$\n这里 $\\operatorname{Tr}$ 表示通常的未归一化矩阵迹。左侧矩阵为 Hermitian。倒序置换右侧的词，并将各词的迹变为其复共轭，所以两边均为实数。",
+          "title": "任意有限维数下精化 Bessis–Moussa–Villani 猜想的 (7,4) 下界",
+          "value": "本题检验第二个因子出现四次时，精化猜想的指数迹下界是否在每个有限维数成立。经典 Bessis–Moussa–Villani 系数非负性给出半正定因子的词迹平均值以零为下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Hägele"
+        ],
+        "locator": "arXiv:2611.00129v1, PDF p. 2, §1, equation (1), lower inequality (Lₙ,ₘ) at (n,m) = (7,4), and Theorem 1. See also p. 3, Lemma 2, and p. 8, §7(iii).",
+        "path": "README.md",
+        "prior_credit": "Hägele proves the lower bound at this bidegree for d ≤ 2 in Theorem 1. The pinned trureturing Blueprint, Theorems 1.2 and 1.4, records the arbitrary-dimensional product and exponential comparisons in Lean.",
+        "revision": "50d2d91ceb341a6b8e828c3d07b67a9a2523a329",
+        "sha256": "9804ae986825ce4a3345f71a3341dd71cfd7bf4f403a0fe6fb8ebe81d10ecc07"
+      },
+      "state": "preparing",
+      "target_digest": "071f7b29657a8be643c83c8cdb26046da4b1be6fd4c80e3c0485c0be343681c8"
+    }
+  }
 }
